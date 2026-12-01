@@ -1,7 +1,6 @@
 # Diagram ERD — BacktestingApp v1
 
 Schemat bazy danych PostgreSQL: **28 tabel** w 5 schematach (przestrzeniach nazw).
-Pełny opis kolumn, ograniczeń, triggerów, funkcji i widoków: [specyfikacja](../superpowers/specs/2026-10-20-database-schema-design.md).
 
 ## Jak czytać diagram (notacja crow's foot)
 
