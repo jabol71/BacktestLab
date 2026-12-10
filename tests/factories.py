@@ -38,3 +38,7 @@ def insert_bars(conn, symbol: str, timeframe_code: str, bars: list[tuple], impor
             INSERT INTO market.price_bar (instrument_id, timeframe_id, ts, open, high, low, close, volume, data_import_id)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)""", (iid, tid, *b, import_id))
     return import_id
+
+
+def make_profile(conn, name: str) -> int:
+    return conn.execute("INSERT INTO app.user_profile (name) VALUES (%s) RETURNING id", (name,)).fetchone()[0]
