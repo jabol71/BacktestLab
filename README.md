@@ -24,10 +24,22 @@ Projekt na kurs **Bazy Danych**.
 
 ## Jak uruchomić
 
+### Tylko Docker (bez lokalnego Pythona)
+
+```bash
+cp .env.example .env               # Windows PowerShell: copy .env.example .env
+docker compose up -d db
+docker compose run --rm migrate    # tworzy schemat bazy (alembic upgrade head)
+```
+
+### Środowisko deweloperskie (Docker + uv)
+
 ```bash
 cp .env.example .env
 docker compose up -d db
-docker compose run --rm migrate
+uv sync
+uv run alembic upgrade head
+uv run pytest
 ```
 
 Baza jest dostępna na hoście pod portem `5433`.
