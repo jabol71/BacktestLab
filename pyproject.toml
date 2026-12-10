@@ -20,6 +20,8 @@ packages = ["src/backtest_app"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = ["network: wymaga internetu (yfinance na żywo)"]
+addopts = "-m 'not network'"
 
 [dependency-groups]
 dev = [

@@ -4,7 +4,7 @@ from decimal import Decimal
 import pandas as pd
 import pytest
 
-from backtest_app.importer.fetch import YF_INTERVALS, chunk_range, earliest_start, frame_to_bars
+from backtest_app.importer.fetch import YF_INTERVALS, chunk_range, earliest_start, fetch_yfinance, frame_to_bars
 
 UTC = timezone.utc
 NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
@@ -64,3 +64,12 @@ def test_frame_to_bars_drops_rows_with_missing_values():
 
 def test_empty_frame_gives_no_bars():
     assert frame_to_bars(frame([])) == []
+
+
+@pytest.mark.network
+def test_fetch_real_nq_hourly_bars():
+    end = datetime.now(UTC)
+    start = end - timedelta(days=5)
+    bars = fetch_yfinance("NQ=F", "1h", start, end)
+    assert len(bars) > 10
+    assert all(start - timedelta(hours=1) <= b[0] < end and b[0].utcoffset() == timedelta(0) for b in bars)

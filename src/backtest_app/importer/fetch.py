@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 
 import pandas as pd
+import yfinance as yf
 
 from backtest_app.importer.bars import Bar
 
@@ -43,3 +44,13 @@ def frame_to_bars(df: pd.DataFrame) -> list[Bar]:
         utc_ts = ts.tz_convert("UTC").to_pydatetime()
         bars.append((utc_ts, *(Decimal(str(row[col])) for col in COLUMNS)))
     return bars
+
+
+def fetch_yfinance(ticker: str, timeframe_code: str, start: datetime, end: datetime) -> list[Bar]:
+    yfticker = yf.Ticker(ticker)
+    all_bars = []
+    for chunk_start, chunk_end in chunk_range(timeframe_code, start, end):
+        df = yfticker.history(start=chunk_start, end=chunk_end, interval=YF_INTERVALS[timeframe_code],
+                              auto_adjust=False, actions=False)
+        all_bars.extend(frame_to_bars(df))
+    return all_bars
