@@ -27,8 +27,7 @@ Projekt na kurs **Bazy Danych**.
 ```bash
 cp .env.example .env
 docker compose up -d db
-uv sync
-uv run pytest
+docker compose run --rm migrate
 ```
 
 Baza jest dostępna na hoście pod portem `5433`.
